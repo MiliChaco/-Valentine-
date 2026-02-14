@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Amna 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background: linear-gradient(135deg,#ffd6e8,#ffeef5);
+overflow:hidden;
+text-align:center;
+}
+
+.page{
+display:none;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.active{display:flex;}
+
+h1{
+color:#ff1a75;
+font-size:40px;
+}
+
+p{font-size:22px;}
+
+button{
+padding:15px 35px;
+margin:15px;
+border:none;
+border-radius:50px;
+font-size:20px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px #ff99cc;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.envelope{
+font-size:90px;
+cursor:pointer;
+animation: bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation: float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+#message{
+font-size:26px;
+max-width:600px;
+white-space:pre-line;
+color:#ff0066;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9f9c5a1d2b.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>Hii Janab 💖</h1>
+<p>Agey chalain? 😌</p>
+<button onclick="nextPage(2)">YES</button>
+<button onclick="showSure()">NO</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1>Mere pas kuch hai apke liye… dekhna chahte ho? 💌</h1>
+<button onclick="nextPage(3)">YES</button>
+<button onclick="forceYes()">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>Isko click kro 💌</h1>
+<div class="envelope" onclick="openLetter()">💌</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div id="message"></div>
+</div>
+
+<script>
+
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+document.getElementById("bgMusic").play();
+}
+
+function showSure(){
+document.getElementById("page1").innerHTML=
+"<h1>Are you sure? 🥺</h1><button onclick='nextPage(2)'>YES</button>";
+}
+
+function forceYes(){
+document.getElementById("page2").innerHTML=
+"<h1>Phir bhi dekh lo na 😌</h1><button onclick='nextPage(3)'>YES</button>";
+}
+
+function openLetter(){
+nextPage(4);
+heartBurst();
+typeWriter();
+}
+
+function typeWriter(){
+let text=`AMNA, YOUR SMILE MEANS SO MUCH TO ME.
+I WILL ALWAYS STAY BY YOUR SIDE.
+AND IT IS YOUR DUTY TO MAKE ME FEEL SPECIAL 😁
+SO PLEASE KEEP DOING THAT, IT REALLY MAKES ME FEEL HAPPY 😌👌🏻`;
+
+let i=0;
+let speed=40;
+function typing(){
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}
+}
+typing();
+}
+
+function heartBurst(){
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(heart);
+}
+}
+
+</script>
+
+</body>
+</html>
